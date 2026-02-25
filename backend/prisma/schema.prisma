@@ -1,0 +1,24 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model User {
+  id            String         @id @default(uuid())
+  email         String         @unique
+  password      String
+  prescriptions Prescription[]
+  createdAt     DateTime       @default(now())
+}
+
+model Prescription {
+  id        String   @id @default(uuid())
+  userId    String
+  content   String
+  analysis  String // Storing JSON as string for compatibility across DBs
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+}
